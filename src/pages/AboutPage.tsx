@@ -21,7 +21,7 @@ export function AboutPage() {
           <h2 className="values-title">Our Foundation: Three Core Values</h2>
           <div className="value-grid">
             <article className="value-card">
-              <div className="value-icon">🔨</div>
+              <div className="value-icon">01</div>
               <div>
                 <h3>Hard Work</h3>
                 <p>
@@ -32,7 +32,7 @@ export function AboutPage() {
             </article>
 
             <article className="value-card">
-              <div className="value-icon">💪</div>
+              <div className="value-icon">02</div>
               <div>
                 <h3>Dedication</h3>
                 <p>
@@ -43,7 +43,7 @@ export function AboutPage() {
             </article>
 
             <article className="value-card">
-              <div className="value-icon">⚡</div>
+              <div className="value-icon">03</div>
               <div>
                 <h3>Positivity</h3>
                 <p>

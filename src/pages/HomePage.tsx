@@ -1,5 +1,4 @@
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getNews, getSocialPosts } from "../lib/api";
 import { championships } from "../data/championships";
@@ -10,8 +9,6 @@ export function HomePage() {
   const [news, setNews] = useState<NewsPost[]>([]);
   const [socialPosts, setSocialPosts] = useState<SocialPost[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
     let mounted = true;
@@ -51,79 +48,56 @@ export function HomePage() {
   const headline = championships[0];
   const topFinish = headline?.finishes?.[0];
 
-  const toggleHeroVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
   return (
     <>
       <section className="hero">
-        <div className="hero-media">
-          <video
-            ref={videoRef}
-            className="hero-video"
-            poster="/assets/ignium-hero-car.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-          >
-            <source src="/assets/ignium-hero.mp4" type="video/mp4" />
-          </video>
-          <button
-            type="button"
-            className="hero-media-control"
-            onClick={toggleHeroVideo}
-            aria-label={isPlaying ? "Pause background video" : "Play background video"}
-          >
-            {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-          </button>
-        </div>
-
-        <div className="hero-inner">
+        <div className="page-shell hero-grid">
           <div className="hero-copy">
             <div className="eyebrow">iRacing Endurance Team</div>
             <h1 className="hero-title">
               <span className="blue">Ignite</span>
-              <span>Your</span>
-              <span>Passion</span>
+              <span>your</span>
+              <span>passion.</span>
             </h1>
-            <p className="hero-subtitle">Ignium Motorsport competes on three core values: Hard Work, Dedication, and Positivity. We race with discipline, integrity, and the drive to excel.</p>
+            <p className="hero-subtitle">
+              Ignium Motorsport competes on three core values: hard work, dedication, and positivity. We race with
+              discipline, integrity, and the drive to excel.
+            </p>
             <div className="button-row">
-              <Link className="button-primary" to="/results">View Results</Link>
-              <Link className="button-secondary" to="/about">Meet the Team</Link>
+              <Link className="button-primary" to="/results">
+                View results
+              </Link>
+              <Link className="button-secondary" to="/sponsors">
+                Partner with us
+              </Link>
             </div>
           </div>
 
-          <aside className="next-race-card">
-            <div className="eyebrow">{headline?.season ?? "Currently Racing In"}</div>
-            <h3>{headline?.name ?? "See our results"}</h3>
-            {topFinish ? (
+          <figure className="hero-figure">
+            <img src="/assets/ignium-hero-car.png" alt="Ignium Motorsport's #22 Porsche on track" fetchPriority="high" />
+            <aside className="next-race-card">
+              <div className="eyebrow">{headline?.season ?? "Currently racing in"}</div>
+              <h3>{headline?.name ?? "See our results"}</h3>
+              {topFinish ? (
+                <p>
+                  <span className="finish-pos">P{topFinish.position}</span>
+                  {topFinish.driver}
+                  {topFinish.of ? ` · of ${topFinish.of}` : ""}
+                </p>
+              ) : null}
               <p>
-                <strong>P{topFinish.position}</strong> {topFinish.driver}
-                {topFinish.of ? ` of ${topFinish.of}` : ""}
+                <Link to="/results">All championship standings →</Link>
               </p>
-            ) : null}
-            <p>
-              <Link to="/results">View all championship standings</Link>
-            </p>
-          </aside>
+            </aside>
+          </figure>
         </div>
       </section>
 
       <section className="section compact">
         <div className="page-shell">
           <div className="section-header">
-            <h3>Recent Results</h3>
-            <Link className="button-ghost" to="/results">All Results</Link>
+            <h2>Recent results</h2>
+            <Link className="button-ghost" to="/results">All results</Link>
           </div>
           <div className="news-grid">
             {recentResults.map((result) => (
@@ -140,8 +114,8 @@ export function HomePage() {
       <section className="section compact">
         <div className="page-shell">
           <div className="section-header">
-            <h3>Latest News</h3>
-            <Link className="button-ghost" to="/news">All News</Link>
+            <h2>Latest news</h2>
+            <Link className="button-ghost" to="/news">All news</Link>
           </div>
           <div className="news-grid">
             {news.map((post) => (
@@ -159,7 +133,7 @@ export function HomePage() {
       <section className="section compact">
         <div className="page-shell">
           <div className="social-grid-heading">
-            <h2>Follow The Team</h2>
+            <h2>Follow the team</h2>
           </div>
           <div className="social-grid">
             {socialPosts.map((post) => (

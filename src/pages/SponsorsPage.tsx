@@ -66,7 +66,7 @@ export function SponsorsPage() {
             src="/assets/sponsor-car.webp"
             alt="Ignium Motorsport car in partner livery"
             loading="lazy"
-            style={{ width: "100%", height: "auto", display: "block" }}
+            style={{ width: "100%", height: "auto", display: "block", borderRadius: 28 }}
           />
           <div className="panel subpage-copy" style={{ marginTop: 24 }}>
             <h2>Let's Talk</h2>

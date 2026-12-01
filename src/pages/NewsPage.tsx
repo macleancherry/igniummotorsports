@@ -63,19 +63,8 @@ export function NewsPage() {
           {!loading && !error && posts.length > 0 ? (
             <div className="news-grid">
               {posts.map((post) => (
-                <article
-                  key={post.id}
-                  className={`news-card${post.coverImageUrl ? " news-card--photo" : ""}`}
-                  style={
-                    post.coverImageUrl
-                      ? {
-                          backgroundImage: `linear-gradient(180deg, transparent 0%, rgba(7, 17, 29, 0.88) 68%), radial-gradient(circle at 80% 0%, rgba(0, 184, 248, 0.16), transparent 35%), url(${post.coverImageUrl})`,
-                          backgroundSize: "auto, auto, cover",
-                          backgroundPosition: "center, center, center",
-                        }
-                      : undefined
-                  }
-                >
+                <article key={post.id} className="news-card">
+                  {post.coverImageUrl ? <img className="card-cover" src={post.coverImageUrl} alt="" loading="lazy" /> : null}
                   <div className="news-meta">
                     {post.author ?? "Ignium Motorsport"}
                     {post.publishedAt ? ` • ${new Date(post.publishedAt).toLocaleDateString()}` : ""}
