@@ -22,7 +22,6 @@ export function ContactPage() {
           <div className="panel subpage-copy" style={{ marginTop: 32 }}>
             <h2>Follow Us</h2>
             <div className="footer-links">
-              <a href="https://discord.gg/ignium" target="_blank" rel="noopener noreferrer">Discord</a>
               <a href="https://www.instagram.com/ignium_motorsport" target="_blank" rel="noopener noreferrer">Instagram</a>
               <a href="https://www.youtube.com/@igniummotorsport" target="_blank" rel="noopener noreferrer">YouTube</a>
               <a href="https://www.twitch.tv/igniumotorsport" target="_blank" rel="noopener noreferrer">Twitch</a>

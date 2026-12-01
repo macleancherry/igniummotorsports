@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import { offers, recruitment } from "../data/about";
 import { roster } from "../data/roster";
 
-const DISCORD_URL = "https://discord.gg/ignium";
-
 export function AboutPage() {
   const stats = [
     { value: "2020", label: "Racing since" },
@@ -147,25 +145,22 @@ export function AboutPage() {
               for people who are mature, enjoy a laugh, don't create drama, and are here because they enjoy racing.
             </p>
             <p>
-              There's no complicated application. New drivers join on a trial basis, race a couple of events with us,
-              and become full members if it's a good fit for everyone.
+              Applying takes about five minutes: fill in a short form and, if it looks like a good fit, we'll be in
+              touch. New drivers join on a trial basis, race a couple of events with us, and become full members if
+              it's a good fit for everyone.
             </p>
             {recruitment.open ? null : (
               <p>
-                <strong>We're not taking new drivers right now.</strong> Join our Discord or follow us on socials and
-                we'll let you know when we are.
+                <strong>We're not taking new drivers right now</strong>, but you can still fill in the form. We'll
+                get in touch when a seat opens up.
               </p>
             )}
             <div className="button-row">
-              {recruitment.open && recruitment.formUrl ? (
+              {recruitment.formUrl ? (
                 <a className="button-primary" href={recruitment.formUrl} target="_blank" rel="noopener noreferrer">
-                  Apply to join
+                  {recruitment.open ? "Apply to join" : "Register your interest"}
                 </a>
-              ) : (
-                <a className="button-primary" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
-                  Join our Discord
-                </a>
-              )}
+              ) : null}
               <Link className="button-secondary" to="/sponsors">
                 Partner with us
               </Link>
