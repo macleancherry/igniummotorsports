@@ -12,8 +12,7 @@ export function SponsorsPage() {
           <div className="eyebrow">Our Partners</div>
           <h1 className="subpage-title">Sponsors &amp; Partners</h1>
           <p className="subpage-intro">
-            Ignium Motorsport is proud to work with sponsors and partners who share our commitment to hard work,
-            dedication, and positivity.
+            Ignium Motorsport is proud to work with brands across sim racing. Our drivers race GT3 endurance and league championships every week, from the UK to Australia.
           </p>
         </div>
       </section>

@@ -1,32 +1,81 @@
 import { Link } from "react-router-dom";
+import { offers, recruitment } from "../data/about";
 import { roster } from "../data/roster";
 
+const DISCORD_URL = "https://discord.gg/ignium";
+
 export function AboutPage() {
+  const stats = [
+    { value: "2020", label: "Racing since" },
+    { value: "4", label: "Regions: UK, Europe, North America, Australia" },
+    { value: String(roster.length), label: "Drivers" },
+    { value: "80+", label: "Cars with team paints" },
+  ];
+
   return (
     <>
       <section className="section compact subpage-hero">
         <div className="page-shell">
           <div className="eyebrow">About Ignium Motorsport</div>
-          <h1 className="subpage-title">Racing With Purpose</h1>
+          <h1 className="subpage-title">Take the racing seriously. Not ourselves.</h1>
           <p className="subpage-intro">
-            Ignium Motorsport is an iRacing endurance team built on three core morals: hard work, dedication, and
-            positivity. We are committed to continuous improvement, professional conduct, and bringing passion to
-            every lap.
+            We've been racing on iRacing since 2020. We started as a UK-based team and we're now an international group
+            with drivers across the UK, Europe, North America and Australia.
           </p>
+        </div>
+      </section>
+
+      <section className="section compact">
+        <div className="page-shell">
+          <div className="stat-strip">
+            {stats.map((stat) => (
+              <div key={stat.label} className="stat">
+                <span className="stat-value">{stat.value}</span>
+                <span className="stat-label">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section compact">
+        <div className="page-shell about-grid">
+          <article className="panel subpage-copy">
+            <div className="eyebrow">What we race</div>
+            <h2>GT3 endurance, first and foremost</h2>
+            <p>
+              Our main focus is GT3 endurance racing. We field cars in every iRacing Special Event, and we race the
+              regular IMSA, VRS Endurance and other weekly team events. We've run prototypes in the past and will again
+              when there's enough interest.
+            </p>
+          </article>
+
+          <article className="panel subpage-copy">
+            <div className="eyebrow">League racing</div>
+            <h2>Backing drivers in leagues too</h2>
+            <p>
+              Several of our Australian drivers race GT3 and formula championships in the Gentlemen's Sim Racing Club,
+              and we're happy to support members who want to join a league. With enough interest, we'll put Ignium
+              entries together and prepare for them as a team.
+            </p>
+            <Link className="button-ghost" to="/results">
+              Season results
+            </Link>
+          </article>
         </div>
       </section>
 
       <section className="section compact values-section">
         <div className="page-shell">
-          <h2 className="values-title">Our Foundation: Three Core Values</h2>
+          <h2 className="values-title">How we race</h2>
           <div className="value-grid">
             <article className="value-card">
               <div className="value-icon">01</div>
               <div>
-                <h3>Hard Work</h3>
+                <h3>Competitive, not a second job</h3>
                 <p>
-                  Racing includes both good luck and bad luck, but success is earned through practice and preparation.
-                  We put in the work to improve every driver and strengthen the team.
+                  We're a social team that likes to race competitively. There's no fixed number of hours to commit each
+                  week, and no iRating requirement. We care far more about finding people who fit in.
                 </p>
               </div>
             </article>
@@ -34,10 +83,11 @@ export function AboutPage() {
             <article className="value-card">
               <div className="value-icon">02</div>
               <div>
-                <h3>Dedication</h3>
+                <h3>Prepared for race day</h3>
                 <p>
-                  We balance careers, family, and racing while staying focused on professional, sportsmanlike conduct.
-                  We represent Ignium with standards we can be proud of.
+                  If you've committed to an event, know the track, understand the car and be comfortable with driver
+                  changes before the green flag. You don't need 20 hours of practice. It's about respecting the time of
+                  everyone else in the car.
                 </p>
               </div>
             </article>
@@ -45,10 +95,10 @@ export function AboutPage() {
             <article className="value-card">
               <div className="value-icon">03</div>
               <div>
-                <h3>Positivity</h3>
+                <h3>Mistakes happen</h3>
                 <p>
-                  Wins and setbacks are both opportunities to learn. We stay positive under pressure and turn difficult
-                  races into fuel for stronger performances.
+                  We want to finish the races we start and do the best job we can, but we're not professional drivers,
+                  and everyone has work, families and other commitments. What matters is how you deal with mistakes.
                 </p>
               </div>
             </article>
@@ -56,11 +106,23 @@ export function AboutPage() {
         </div>
       </section>
 
+      <section className="section compact">
+        <div className="page-shell">
+          <div className="section-header">
+            <h2>What the team offers</h2>
+          </div>
+          <ul className="offer-list">
+            {offers.map((offer) => (
+              <li key={offer}>{offer}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="section compact" id="roster">
         <div className="page-shell">
           <div className="section-header">
-            <h2>Roster</h2>
-            <div className="eyebrow">The Team</div>
+            <h2>The drivers</h2>
           </div>
           <div className="lineup">
             {roster.map((member) => (
@@ -78,18 +140,34 @@ export function AboutPage() {
       <section className="section compact">
         <div className="page-shell">
           <div className="panel subpage-copy">
-            <h2>Our Mission</h2>
+            <div className="eyebrow">{recruitment.open ? "Now recruiting" : "Recruitment paused"}</div>
+            <h2>Fancy joining us?</h2>
             <p>
-              We believe that by living these three morals, Ignium has the potential to excel and inspire others.
-              We race hard, represent our sponsors well, and look forward to the journey ahead.
+              Our drivers range from their 20s to their mid-50s. Age doesn't matter to us; behaviour does. We're looking
+              for people who are mature, enjoy a laugh, don't create drama, and are here because they enjoy racing.
             </p>
-            <p className="subpage-highlight">Ignite Your PASSION</p>
+            <p>
+              There's no complicated application. New drivers join on a trial basis, race a couple of events with us,
+              and become full members if it's a good fit for everyone.
+            </p>
+            {recruitment.open ? null : (
+              <p>
+                <strong>We're not taking new drivers right now.</strong> Join our Discord or follow us on socials and
+                we'll let you know when we are.
+              </p>
+            )}
             <div className="button-row">
-              <Link className="button-primary" to="/results">
-                View Results
-              </Link>
+              {recruitment.open && recruitment.formUrl ? (
+                <a className="button-primary" href={recruitment.formUrl} target="_blank" rel="noopener noreferrer">
+                  Apply to join
+                </a>
+              ) : (
+                <a className="button-primary" href={DISCORD_URL} target="_blank" rel="noopener noreferrer">
+                  Join our Discord
+                </a>
+              )}
               <Link className="button-secondary" to="/sponsors">
-                Partner With Us
+                Partner with us
               </Link>
             </div>
           </div>
