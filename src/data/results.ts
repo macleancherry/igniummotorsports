@@ -36,6 +36,14 @@ export const results: ManualResult[] = [
     note: "Season finale. BF Young finished P8, and Eli set the 5th-best average race pace. BF Young ends the championship 6th of 58, Eli 13th.",
   },
   {
+    id: "2026-s4-gt3-gold-sebring",
+    date: "2026-11-30",
+    series: "GSRC GT3 Gold Series",
+    track: "Sebring International Raceway",
+    finish: "P14 · Joel Farley",
+    note: "Season finale, 21 starters. Mac Cherry finished P16 with the 5th-best average race pace, Mic Smith P17. Joel ends the championship 9th of 47.",
+  },
+  {
     id: "2026-s4-gt4-sebring",
     date: "2026-11-30",
     series: "GSRC GT4 Challenge",
@@ -50,5 +58,13 @@ export const results: ManualResult[] = [
     track: "Phillip Island Circuit",
     finish: "P5 · Mic Smith",
     note: "A clean 50 laps (2 incidents) to round out the season 5th in the championship.",
+  },
+  {
+    id: "2026-s4-f4-phillip-island",
+    date: "2026-11-26",
+    series: "GSRC Formula 4",
+    track: "Phillip Island Circuit",
+    finish: "P9 · Mic Smith",
+    note: "17 laps, 5 incidents. Mic finishes the championship 17th of 75.",
   },
 ];
