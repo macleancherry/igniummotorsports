@@ -38,7 +38,7 @@ export const roster: RosterMember[] = [
   { name: "Mic Smith" },
   { name: "Mike Ninkranz" },
   { name: "Neil Stephenson" },
-  { name: "Nick Woods" },
+  { name: "Nick J Wood" },
   { name: "Ryan Hirons" },
   { name: "Sam Bolen" },
   { name: "Simon Whitten" },
