@@ -57,8 +57,7 @@ export function HomePage() {
             <span className="blue">Ignite</span> your passion.
           </h1>
           <p className="hero-subtitle">
-            Ignium Motorsport competes on three core values: hard work, dedication, and positivity. We race with
-            discipline, integrity, and the drive to excel.
+            An international iRacing team racing GT3 endurance and league championships since 2020. We take the racing seriously, just not ourselves.
           </p>
           <div className="button-row">
             <Link className="button-primary" to="/results">
