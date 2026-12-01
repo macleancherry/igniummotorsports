@@ -953,6 +953,12 @@ p {
   gap: 10px;
 }
 
+.lineup.standings-list {
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin-top: 4px;
+}
+
 .lineup-item {
   display: flex;
   justify-content: space-between;
