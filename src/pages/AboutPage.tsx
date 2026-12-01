@@ -151,25 +151,16 @@ export function AboutPage() {
             </p>
             {recruitment.open ? null : (
               <p>
-                <strong>We're not taking new drivers right now.</strong> Follow us on Instagram and we'll post when
-                we open applications again.
+                <strong>We're not taking new drivers right now</strong>, but you can still fill in the form. We'll
+                get in touch when a seat opens up.
               </p>
             )}
             <div className="button-row">
-              {recruitment.open && recruitment.formUrl ? (
+              {recruitment.formUrl ? (
                 <a className="button-primary" href={recruitment.formUrl} target="_blank" rel="noopener noreferrer">
-                  Apply to join
+                  {recruitment.open ? "Apply to join" : "Register your interest"}
                 </a>
-              ) : (
-                <a
-                  className="button-primary"
-                  href="https://www.instagram.com/ignium_motorsport"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Follow us on Instagram
-                </a>
-              )}
+              ) : null}
               <Link className="button-secondary" to="/sponsors">
                 Partner with us
               </Link>

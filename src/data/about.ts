@@ -9,8 +9,9 @@
 
 export const recruitment = {
   open: false,
-  // Link to the application form; shown only while recruitment is open.
-  formUrl: "",
+  // The application form. While recruitment is paused the button reads
+  // "Register your interest"; when open it reads "Apply to join".
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScJ8VLFBN528oF9JC4qoIvUAjLCz2GQQhISlF50eOPnNYFCUA/viewform",
 };
 
 export const offers: string[] = [
