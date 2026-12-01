@@ -48,6 +48,8 @@ export function HomePage() {
   }, []);
 
   const recentResults = results.slice(0, 3);
+  const headline = championships[0];
+  const topFinish = headline?.finishes?.[0];
 
   const toggleHeroVideo = () => {
     const video = videoRef.current;
@@ -102,10 +104,16 @@ export function HomePage() {
           </div>
 
           <aside className="next-race-card">
-            <div className="eyebrow">Currently Racing In</div>
-            <h3>{championships[0]?.name ?? "See our results"}</h3>
+            <div className="eyebrow">{headline?.season ?? "Currently Racing In"}</div>
+            <h3>{headline?.name ?? "See our results"}</h3>
+            {topFinish ? (
+              <p>
+                <strong>P{topFinish.position}</strong> {topFinish.driver}
+                {topFinish.of ? ` of ${topFinish.of}` : ""}
+              </p>
+            ) : null}
             <p>
-              <Link to="/results">View all championships &amp; ladders</Link>
+              <Link to="/results">View all championship standings</Link>
             </p>
           </aside>
         </div>
@@ -141,6 +149,7 @@ export function HomePage() {
                 <div className="news-meta">Ignium Update</div>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
+                <Link to={`/news/${post.slug}`}>Read article</Link>
               </article>
             ))}
           </div>

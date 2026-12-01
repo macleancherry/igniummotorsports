@@ -6,7 +6,7 @@ export function ContactPage() {
           <div className="eyebrow">Get In Touch</div>
           <h1 className="subpage-title">Contact Us</h1>
           <p className="subpage-intro">
-            For sponsorship, partnership, or commercial enquiries, reach out and we'll get back to you.
+            For sponsorship and partnership enquiries, league or media contact, or anything else — reach out and we'll get back to you.
           </p>
         </div>
       </section>
@@ -14,7 +14,7 @@ export function ContactPage() {
       <section className="section compact">
         <div className="page-shell">
           <div className="button-row" style={{ marginTop: 0 }}>
-            <a className="button-primary" href="mailto:partnerships@igniummotorsports.com">
+            <a className="button-primary" href={`mailto:partnerships@igniummotorsports.com?subject=${encodeURIComponent("Enquiry")}`}>
               partnerships@igniummotorsports.com
             </a>
           </div>

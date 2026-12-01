@@ -8,7 +8,7 @@ export function ResultsPage() {
         <div className="page-shell">
           <div className="eyebrow">Performance Data</div>
           <h1 className="subpage-title">Results &amp; Championships</h1>
-          <p className="subpage-intro">A hand-updated record of recent race results, and the leagues we currently compete in.</p>
+          <p className="subpage-intro">Recent race results and where our drivers finished in each championship.</p>
         </div>
       </section>
 
@@ -52,13 +52,30 @@ export function ResultsPage() {
       <section className="section compact">
         <div className="page-shell">
           <div className="section-header">
-            <h2>Championships &amp; Ladders</h2>
+            <h2>Championship Standings</h2>
           </div>
           <div className="news-grid">
             {championships.map((championship) => (
-              <article key={championship.name} className="news-card">
+              <article key={`${championship.name}-${championship.season ?? ""}`} className="news-card">
+                {championship.season ? <div className="news-meta">{championship.season}</div> : null}
                 <h3>{championship.name}</h3>
                 {championship.description ? <p>{championship.description}</p> : null}
+                {championship.finishes?.length ? (
+                  <div className="lineup standings-list">
+                    {championship.finishes.map((finish) => (
+                      <div key={finish.driver} className="lineup-item">
+                        <span>
+                          <strong>P{finish.position}</strong> {finish.driver}
+                        </span>
+                        <span className="muted">
+                          {[finish.of ? `of ${finish.of}` : null, finish.points != null ? `${finish.points} pts` : null]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
                 {championship.url ? (
                   <a href={championship.url} target="_blank" rel="noopener noreferrer">
                     Learn more

@@ -7,9 +7,6 @@ export function Footer() {
         <div className="footer-grid">
           <div>
             <img src="/ignium-wordmark.svg" alt="Ignium Motorsport" />
-            <div className="social-row">
-              <a href="https://discord.gg/ignium" aria-label="Discord" target="_blank" rel="noopener noreferrer">D</a>
-            </div>
           </div>
 
           <div>
@@ -20,7 +17,6 @@ export function Footer() {
               <Link to="/news">News</Link>
               <Link to="/results">Results</Link>
               <Link to="/sponsors">Sponsors</Link>
-              <Link to="/shop">Shop</Link>
               <Link to="/contact">Contact</Link>
             </div>
           </div>
@@ -38,9 +34,9 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>2026 Ignium Motorsport. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Ignium Motorsport. All rights reserved.</span>
           <span>
-            Privacy Policy • Terms of Use • <Link to="/contact">Contact</Link>
+            <Link to="/sponsors">Partner With Us</Link> • <Link to="/contact">Contact</Link>
           </span>
         </div>
       </div>
