@@ -1,38 +1,39 @@
 /*
- * Ignium Motorsport — "Paddock" theme.
+ * Ignium Motorsport site theme — bright, bold and clean.
  *
- * A light, editorial race-programme look: warm paper background, deep ink
- * text, a serif display face in sentence case, rounded pill buttons, and
- * framed photography. Ignium blue is the only accent colour.
+ * White background, a heavy modern sans-serif for headings, solid Ignium
+ * blue colour blocks and full-width photography. Rounded (not slanted)
+ * buttons, sentence-case headings.
  */
 
 :root {
-  --paper: #f5f2ec;
-  --paper-2: #ebe6dc;
+  --paper: #ffffff;
+  --paper-2: #f2f5f8;
   --card: #ffffff;
-  --ink: #0f1b2d;
-  --ink-2: #4a5568;
+  --ink: #0b1320;
+  --ink-2: #4b5563;
   --ink-3: #6b7280;
-  --line: rgba(15, 27, 45, 0.12);
-  --line-strong: rgba(15, 27, 45, 0.22);
+  --line: rgba(11, 19, 32, 0.1);
+  --line-strong: rgba(11, 19, 32, 0.2);
 
   --blue: #16a8e2;
-  --blue-ink: #0b6fa6;
+  --blue-ink: #0a76b3;
+  --blue-deep: #0b5f92;
   --blue-wash: rgba(22, 168, 226, 0.1);
 
-  --navy: #0f1b2d;
-  --navy-2: #172538;
+  --navy: #0b1320;
+  --navy-2: #142033;
   --on-navy: #e8ecf1;
   --on-navy-2: #a9b4c2;
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --page-width: 1180px;
   --gutter: 24px;
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
   --shadow-soft: 0 1px 2px rgba(15, 27, 45, 0.04), 0 8px 24px rgba(15, 27, 45, 0.06);
   --shadow-lift: 0 2px 4px rgba(15, 27, 45, 0.05), 0 18px 40px rgba(15, 27, 45, 0.12);
 
@@ -88,10 +89,9 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
   color: var(--ink);
   overflow-wrap: break-word;
 }
@@ -101,7 +101,9 @@ h2 {
 }
 
 h3 {
-  font-size: clamp(1.25rem, 2vw, 1.45rem);
+  font-size: clamp(1.2rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
@@ -186,7 +188,7 @@ p:last-child {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(245, 242, 236, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -221,7 +223,7 @@ p:last-child {
 
 .site-nav a {
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--ink-2);
@@ -236,9 +238,8 @@ p:last-child {
 }
 
 .site-nav a.active {
-  color: var(--ink);
-  background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--blue-ink);
+  background: var(--blue-wash);
 }
 
 .status-pill {
@@ -276,12 +277,12 @@ p:last-child {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: 48px;
   padding: 0 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   max-width: 100%;
@@ -289,12 +290,12 @@ p:last-child {
 }
 
 .button-primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--blue-ink);
+  color: #fff;
 }
 
 .button-primary:hover {
-  background: var(--blue-ink);
+  background: var(--blue-deep);
   color: #fff;
 }
 
@@ -328,93 +329,139 @@ p:last-child {
 /* ---------- home hero ---------- */
 
 .hero {
-  padding: 56px 0 72px;
+  position: relative;
+  min-height: min(78vh, 720px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--navy);
+  color: #fff;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: 56px;
+.hero-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 50%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--navy) 28%, rgba(11, 19, 32, 0.75) 40%, rgba(11, 19, 32, 0) 62%),
+    linear-gradient(0deg, rgba(11, 19, 32, 0.5) 0%, rgba(11, 19, 32, 0) 35%);
+}
+
+.hero-content {
+  position: relative;
+  padding-top: 96px;
+  padding-bottom: 72px;
+}
+
+.hero .eyebrow {
+  color: #fff;
 }
 
 .hero-title {
-  font-size: clamp(3rem, 7.2vw, 6rem);
+  max-width: 11ch;
+  margin-bottom: 20px;
+  font-size: clamp(3rem, 8vw, 6.5rem);
   line-height: 0.95;
-  letter-spacing: -0.035em;
-  margin-bottom: 24px;
-}
-
-.hero-title span {
-  display: block;
+  letter-spacing: -0.045em;
+  color: #fff;
 }
 
 .hero-title .blue {
-  color: var(--blue-ink);
+  color: var(--blue);
 }
 
 .hero-subtitle {
   max-width: 34rem;
   font-size: 1.125rem;
-  color: var(--ink-2);
+  color: rgba(255, 255, 255, 0.86);
 }
 
-.hero-figure {
-  position: relative;
-  margin: 0;
+.hero .button-secondary {
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6);
 }
 
-.hero-figure img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lift);
+.hero .button-secondary:hover {
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px #fff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.next-race-card {
-  position: absolute;
-  left: -32px;
-  bottom: -32px;
-  width: min(320px, 80%);
-  padding: 22px 24px;
-  border-radius: var(--radius-md);
-  background: var(--card);
-  box-shadow: var(--shadow-lift);
+/* Season headline band under the hero */
+
+.season-band {
+  background: var(--blue-ink);
+  color: #fff;
 }
 
-.next-race-card .eyebrow {
-  margin-bottom: 8px;
+.season-band-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  padding-top: 22px;
+  padding-bottom: 22px;
 }
 
-.next-race-card h3 {
-  margin-bottom: 8px;
+.season-band-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
 
-.next-race-card p {
-  margin: 0 0 6px;
-  color: var(--ink-2);
-}
-
-.next-race-card .finish-pos {
+.season-band-series {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.6rem;
-  color: var(--blue-ink);
-  margin-right: 6px;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.season-band-result {
+  font-size: 1.05rem;
+}
+
+.season-band-result b {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-right: 8px;
+  vertical-align: -0.08em;
+}
+
+.season-band a {
+  margin-left: auto;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.season-band a:hover {
+  color: #fff;
+  text-decoration: underline;
 }
 
 /* ---------- subpage hero ---------- */
 
 .subpage-hero {
-  padding: 72px 0 48px;
-  border-bottom: 1px solid var(--line);
+  padding: 72px 0 56px;
+  background: var(--paper-2);
 }
 
 .subpage-title {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 1;
   margin-bottom: 20px;
 }
@@ -443,6 +490,7 @@ p:last-child {
   border-radius: var(--radius-md);
   background: var(--card);
   border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
   box-shadow: var(--shadow-soft);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -476,6 +524,8 @@ p:last-child {
   width: calc(100% + 48px);
   max-width: none;
   margin: -24px -24px 6px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -513,7 +563,7 @@ p:last-child {
 .subpage-highlight {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 600;
+  font-weight: 800;
   color: var(--blue-ink) !important;
   letter-spacing: -0.02em;
 }
@@ -566,7 +616,7 @@ p:last-child {
 .value-icon {
   font-family: var(--font-display);
   font-size: 2.4rem;
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1;
   color: var(--blue-ink);
   margin-bottom: 18px;
@@ -608,13 +658,13 @@ p:last-child {
 }
 
 .lineup.standings-list .lineup-item {
-  background: var(--paper);
+  background: var(--paper-2);
   border-color: transparent;
 }
 
 .lineup.standings-list strong {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 800;
   color: var(--blue-ink);
   margin-right: 4px;
 }
@@ -745,17 +795,12 @@ p:last-child {
 /* ---------- responsive ---------- */
 
 @media (max-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .hero-bg {
+    width: 100%;
   }
 
-  .next-race-card {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    width: auto;
-    margin: -48px 16px 0;
+  .hero-overlay {
+    background: linear-gradient(90deg, rgba(11, 19, 32, 0.9) 0%, rgba(11, 19, 32, 0.6) 50%, rgba(11, 19, 32, 0.1) 100%);
   }
 
   .value-grid {
@@ -818,7 +863,32 @@ p:last-child {
   }
 
   .hero {
-    padding: 32px 0 48px;
+    min-height: 0;
+    display: block;
+  }
+
+  .hero-bg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-overlay {
+    top: 0;
+    bottom: auto;
+    height: calc(100vw * 0.75);
+    background: linear-gradient(0deg, var(--navy) 0%, rgba(11, 19, 32, 0) 35%);
+  }
+
+  .hero-content {
+    padding-top: 8px;
+    padding-bottom: 40px;
+  }
+
+  .season-band a {
+    margin-left: 0;
   }
 
   .subpage-hero {

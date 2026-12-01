@@ -51,47 +51,44 @@ export function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="page-shell hero-grid">
-          <div className="hero-copy">
-            <div className="eyebrow">iRacing Endurance Team</div>
-            <h1 className="hero-title">
-              <span className="blue">Ignite</span>
-              <span>your</span>
-              <span>passion.</span>
-            </h1>
-            <p className="hero-subtitle">
-              Ignium Motorsport competes on three core values: hard work, dedication, and positivity. We race with
-              discipline, integrity, and the drive to excel.
-            </p>
-            <div className="button-row">
-              <Link className="button-primary" to="/results">
-                View results
-              </Link>
-              <Link className="button-secondary" to="/sponsors">
-                Partner with us
-              </Link>
-            </div>
+        <img className="hero-bg" src="/assets/ignium-hero-car.png" alt="" fetchPriority="high" />
+        <div className="hero-overlay" aria-hidden="true" />
+        <div className="page-shell hero-content">
+          <div className="eyebrow">iRacing Endurance Team</div>
+          <h1 className="hero-title">
+            <span className="blue">Ignite</span> your passion.
+          </h1>
+          <p className="hero-subtitle">
+            Ignium Motorsport competes on three core values: hard work, dedication, and positivity. We race with
+            discipline, integrity, and the drive to excel.
+          </p>
+          <div className="button-row">
+            <Link className="button-primary" to="/results">
+              View results
+            </Link>
+            <Link className="button-secondary" to="/sponsors">
+              Partner with us
+            </Link>
           </div>
-
-          <figure className="hero-figure">
-            <img src="/assets/ignium-hero-car.png" alt="Ignium Motorsport's #22 Porsche on track" fetchPriority="high" />
-            <aside className="next-race-card">
-              <div className="eyebrow">{headline?.season ?? "Currently racing in"}</div>
-              <h3>{headline?.name ?? "See our results"}</h3>
-              {topFinish ? (
-                <p>
-                  <span className="finish-pos">P{topFinish.position}</span>
-                  {topFinish.driver}
-                  {topFinish.of ? ` · of ${topFinish.of}` : ""}
-                </p>
-              ) : null}
-              <p>
-                <Link to="/results">All championship standings →</Link>
-              </p>
-            </aside>
-          </figure>
         </div>
       </section>
+
+      {headline ? (
+        <section className="season-band" aria-label="Season headline">
+          <div className="page-shell season-band-inner">
+            {headline.season ? <span className="season-band-label">{headline.season}</span> : null}
+            <span className="season-band-series">{headline.name}</span>
+            {topFinish ? (
+              <span className="season-band-result">
+                <b>P{topFinish.position}</b>
+                {topFinish.driver}
+                {topFinish.of ? ` · of ${topFinish.of}` : ""}
+              </span>
+            ) : null}
+            <Link to="/results">All standings →</Link>
+          </div>
+        </section>
+      ) : null}
 
       <section className="section compact">
         <div className="page-shell">
