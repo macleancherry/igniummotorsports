@@ -3,6 +3,8 @@
  *
  * Plain hand-edited text — no database. Set `recruitment.open` to true when
  * the team is taking new drivers again, and add the application form link.
+ * New drivers always come in through the form: there is deliberately no
+ * public Discord invite link anywhere on the site.
  */
 
 export const recruitment = {
