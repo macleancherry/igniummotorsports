@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getNewsArticle } from "../lib/api";
-import { formatSplitDate } from "../lib/format";
-import { usePageMeta } from "../hooks/usePageMeta";
 import type { NewsPost } from "../lib/types";
 
 export function NewsArticlePage() {
@@ -11,10 +9,9 @@ export function NewsArticlePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  usePageMeta(
-    post ? `${post.title} | Ignium Motorsport` : "News Article | Ignium Motorsport",
-    post?.excerpt ?? "Read the latest update from Ignium Motorsport."
-  );
+  useEffect(() => {
+    document.title = post ? `${post.title} | Ignium Motorsport` : "News | Ignium Motorsport";
+  }, [post]);
 
   useEffect(() => {
     let mounted = true;
@@ -37,7 +34,7 @@ export function NewsArticlePage() {
   return (
     <section className="section compact">
       <div className="page-shell">
-        <div className="button-row" style={{ marginTop: 0, marginBottom: 32 }}>
+        <div className="button-row" style={{ marginTop: 0, marginBottom: 18 }}>
           <Link className="button-ghost" to="/news">
             Back To News
           </Link>
@@ -58,13 +55,19 @@ export function NewsArticlePage() {
         ) : null}
 
         {post ? (
-          <article className="article-shell">
-            <span className="eyebrow">— News Article</span>
+          <article className="panel article-shell">
+            <div className="eyebrow">News Article</div>
             <h1 className="subpage-title">{post.title}</h1>
 
             <p className="data-caption">
-              {post.author ?? "Ignium Motorsport"}
-              {post.publishedAt ? ` · ${formatSplitDate(post.publishedAt)}` : ""}
+              {post.author ? `By ${post.author}` : "Ignium Motorsport"}
+              {post.publishedAt
+                ? ` • ${new Date(post.publishedAt).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}`
+                : ""}
             </p>
 
             {post.coverImageUrl ? (
