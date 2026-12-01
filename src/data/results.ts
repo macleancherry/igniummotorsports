@@ -44,14 +44,6 @@ export const results: ManualResult[] = [
     note: "Season finale, 21 starters. Mac Cherry finished P16 with the 5th-best average race pace, Mic Smith P17. Joel ends the championship 9th of 47.",
   },
   {
-    id: "2026-s4-gt4-sebring",
-    date: "2026-11-30",
-    series: "GSRC GT4 Challenge",
-    track: "Sebring International Raceway",
-    finish: "P10 · Joel Farley",
-    note: "Season finale. Joel Farley finishes the championship 10th of 65.",
-  },
-  {
     id: "2026-s4-sf23-phillip-island",
     date: "2026-11-26",
     series: "GSRC Super Formula SF23",

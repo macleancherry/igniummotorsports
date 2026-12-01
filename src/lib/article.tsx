@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
  *
  * Older posts were seeded with literal "\n" sequences (SQL doesn't turn
  * "\n" into a newline) and **bold** markers, so both are handled here.
- * A paragraph of lines starting with "- " renders as a list.
+ * A block that is a single "## " line renders as a section heading, and a
+ * block of lines starting with "- " renders as a list.
  */
 export function renderArticleBody(body: string, keyPrefix: string): ReactNode[] {
   const normalised = body.replace(/\\n/g, "\n").replace(/\r\n/g, "\n").trim();
@@ -14,6 +15,9 @@ export function renderArticleBody(body: string, keyPrefix: string): ReactNode[] 
   return normalised.split(/\n{2,}/).map((block, index) => {
     const key = `${keyPrefix}-${index}`;
     const lines = block.split("\n");
+    if (lines.length === 1 && lines[0].startsWith("## ")) {
+      return <h2 key={key}>{renderInline(lines[0].slice(3))}</h2>;
+    }
     if (lines.every((line) => line.trim().startsWith("- "))) {
       return (
         <ul key={key}>
