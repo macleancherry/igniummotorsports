@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Garage61Badge } from "./components/Garage61Badge";
+import { SeasonStrip } from "./components/SeasonStrip";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { HomePage } from "./pages/HomePage";
@@ -64,8 +65,12 @@ export default function App() {
           </nav>
 
           <Garage61Badge />
+          <Link className="header-cta" to="/sponsors">
+            Partner with us
+          </Link>
         </div>
       </header>
+      <SeasonStrip />
 
       <main className="app-main">
         <Routes>

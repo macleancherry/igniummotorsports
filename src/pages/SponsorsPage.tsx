@@ -26,7 +26,7 @@ export function SponsorsPage() {
           <div className="news-grid">
             {sponsors.map((sponsor) => (
               <article key={sponsor.name} className="news-card">
-                {sponsor.logoUrl ? <img src={sponsor.logoUrl} alt={sponsor.name} style={{ maxHeight: 48 }} /> : null}
+                {sponsor.logoUrl ? <span className="partner-logo"><img src={sponsor.logoUrl} alt={sponsor.name} /></span> : null}
                 <div className="news-meta">{sponsor.tier}</div>
                 <h3>{sponsor.name}</h3>
                 {sponsor.url ? (

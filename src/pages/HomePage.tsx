@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getNews, getSocialPosts } from "../lib/api";
-import { championships } from "../data/championships";
 import { results } from "../data/results";
+import { ResultCard } from "../components/ResultCard";
 import type { NewsPost, SocialPost } from "../lib/types";
 
 export function HomePage() {
@@ -45,8 +45,6 @@ export function HomePage() {
   }, []);
 
   const recentResults = results.slice(0, 3);
-  const headline = championships[0];
-  const topFinish = headline?.finishes?.[0];
 
   return (
     <>
@@ -54,7 +52,7 @@ export function HomePage() {
         <img className="hero-bg" src="/assets/ignium-hero-car.png" alt="" fetchPriority="high" />
         <div className="hero-overlay" aria-hidden="true" />
         <div className="page-shell hero-content">
-          <div className="eyebrow">iRacing Endurance Team</div>
+          <div className="hero-kicker">iRacing endurance team</div>
           <h1 className="hero-title">
             <span className="blue">Ignite</span> your passion.
           </h1>
@@ -73,23 +71,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {headline ? (
-        <section className="season-band" aria-label="Season headline">
-          <div className="page-shell season-band-inner">
-            {headline.season ? <span className="season-band-label">{headline.season}</span> : null}
-            <span className="season-band-series">{headline.name}</span>
-            {topFinish ? (
-              <span className="season-band-result">
-                <b>P{topFinish.position}</b>
-                {topFinish.driver}
-                {topFinish.of ? ` · of ${topFinish.of}` : ""}
-              </span>
-            ) : null}
-            <Link to="/results">All standings →</Link>
-          </div>
-        </section>
-      ) : null}
-
       <section className="section compact">
         <div className="page-shell">
           <div className="section-header">
@@ -98,11 +79,7 @@ export function HomePage() {
           </div>
           <div className="news-grid">
             {recentResults.map((result) => (
-              <article key={result.id} className="news-card">
-                <div className="news-meta">{result.series}</div>
-                <h3>{result.track}</h3>
-                <p>{result.finish ?? result.note}</p>
-              </article>
+              <ResultCard key={result.id} result={result} />
             ))}
           </div>
         </div>
@@ -114,14 +91,25 @@ export function HomePage() {
             <h2>Latest news</h2>
             <Link className="button-ghost" to="/news">All news</Link>
           </div>
-          <div className="news-grid">
+          <div className="story-grid">
             {news.map((post) => (
-              <article key={post.id} className="news-card">
-                <div className="news-meta">Ignium Update</div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <Link to={`/news/${post.slug}`}>Read article</Link>
-              </article>
+              <Link key={post.id} to={`/news/${post.slug}`} className="story-card">
+                {post.coverImageUrl ? (
+                  <img src={post.coverImageUrl} alt="" loading="lazy" />
+                ) : (
+                  <div className="story-card-placeholder" aria-hidden="true" />
+                )}
+                <div className="story-card-body">
+                  <span className="card-meta">
+                    News
+                    {post.publishedAt
+                      ? ` — ${new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+                      : ""}
+                  </span>
+                  <h3>{post.title}</h3>
+                  {post.excerpt ? <p>{post.excerpt}</p> : null}
+                </div>
+              </Link>
             ))}
           </div>
         </div>

@@ -32,7 +32,7 @@ export const results: ManualResult[] = [
     date: "2026-11-30",
     series: "GSRC GT3 Gold Series",
     track: "Sebring International Raceway",
-    finish: "Season finale · Joel Farley P3 in the championship",
+    finish: "Championship P3 · Joel Farley",
     note: "Mac Cherry set the 5th-best average race pace of the field. Joel Farley sealed 3rd overall out of 88 drivers.",
   },
   {
