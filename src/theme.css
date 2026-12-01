@@ -843,7 +843,23 @@ p:last-child {
 .article-body {
   font-size: 1.075rem;
   color: var(--text-2);
-  white-space: pre-line;
+}
+
+.article-body p,
+.article-body ul {
+  margin: 0 0 1.1em;
+}
+
+.article-body ul {
+  padding-left: 1.25em;
+}
+
+.article-body li {
+  margin-bottom: 0.35em;
+}
+
+.article-body strong {
+  color: var(--text);
 }
 
 /* ---------- footer ---------- */

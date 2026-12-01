@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getNewsArticle } from "../lib/api";
+import { renderArticleBody } from "../lib/article";
 import type { NewsPost } from "../lib/types";
 
 export function NewsArticlePage() {
@@ -83,9 +84,7 @@ export function NewsArticlePage() {
             ) : null}
 
             <div className="article-body">
-              {(post.bodyMarkdown ?? "").split(/\n\n+/).map((paragraph, index) => (
-                <p key={`${post.id}-${index}`}>{paragraph}</p>
-              ))}
+              {renderArticleBody(post.bodyMarkdown ?? "", String(post.id))}
             </div>
 
             <div className="button-row">
