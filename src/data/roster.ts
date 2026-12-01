@@ -18,11 +18,14 @@ export type RosterMember = {
 };
 
 export const roster: RosterMember[] = [
+  { name: "BF Young" },
   { name: "Brad Benigfield" },
   { name: "Chris Young" },
   { name: "Daniel Barrett" },
+  { name: "Daniel Piper" },
   { name: "Dawid Melnarowicz" },
   { name: "Edward Knight" },
+  { name: "Eli Donaldson" },
   { name: "Ginger Slavenburg" },
   { name: "Håkon Grebstad" },
   { name: "Jaco Boshoff" },
@@ -32,8 +35,10 @@ export const roster: RosterMember[] = [
   { name: "Mac Cherry" },
   { name: "Martin Dalsrud" },
   { name: "Matt B" },
+  { name: "Mic Smith" },
   { name: "Mike Ninkranz" },
   { name: "Neil Stephenson" },
+  { name: "Nick Woods" },
   { name: "Ryan Hirons" },
   { name: "Sam Bolen" },
   { name: "Simon Whitten" },
