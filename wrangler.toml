@@ -4,8 +4,8 @@ pages_build_output_dir = "./dist"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "ignium_motorsport"
-database_id = "fff2a18d-840a-45ca-b229-6e7b95cd99d1"
+database_name = "igniummotorsports"
+database_id = "641e5b12-2ca0-4bfc-ab0b-913a8b3609f8"
 
 [vars]
 # GARAGE61_API_KEY is a secret — set it with `wrangler pages secret put GARAGE61_API_KEY`,
