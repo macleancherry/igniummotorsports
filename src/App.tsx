@@ -1,4 +1,5 @@
-import { Link, NavLink, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { Footer } from "./components/Footer";
 import { Garage61Badge } from "./components/Garage61Badge";
 import { AboutPage } from "./pages/AboutPage";
@@ -7,7 +8,7 @@ import { HomePage } from "./pages/HomePage";
 import { NewsArticlePage } from "./pages/NewsArticlePage";
 import { NewsPage } from "./pages/NewsPage";
 import { ResultsPage } from "./pages/ResultsPage";
-import { ShopPage } from "./pages/ShopPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { SponsorsPage } from "./pages/SponsorsPage";
 
 const navItems = [
@@ -16,11 +17,31 @@ const navItems = [
   { to: "/news", label: "News" },
   { to: "/results", label: "Results" },
   { to: "/sponsors", label: "Sponsors" },
-  { to: "/shop", label: "Shop" },
   { to: "/contact", label: "Contact" },
 ];
 
+const SITE_NAME = "Ignium Motorsport";
+const pageTitles: Record<string, string> = {
+  "/about": "About",
+  "/news": "News",
+  "/results": "Results",
+  "/sponsors": "Sponsors & Partners",
+  "/contact": "Contact",
+};
+
+function usePageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    // News articles set their own title from the post.
+    if (pathname.startsWith("/news/")) return;
+    const page = pageTitles[pathname];
+    document.title = pathname === "/" ? `${SITE_NAME} | Ignite Your Passion` : `${page ?? "Page Not Found"} | ${SITE_NAME}`;
+  }, [pathname]);
+}
+
 export default function App() {
+  usePageTitle();
+
   return (
     <div className="app-root">
       <header className="site-header">
@@ -54,7 +75,7 @@ export default function App() {
           <Route path="/news/:slug" element={<NewsArticlePage />} />
           <Route path="/results" element={<ResultsPage />} />
           <Route path="/sponsors" element={<SponsorsPage />} />
-          <Route path="/shop" element={<ShopPage />} />
+          <Route path="*" element={<NotFoundPage />} />
           <Route path="/contact" element={<ContactPage />} />
         </Routes>
       </main>

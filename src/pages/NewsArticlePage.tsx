@@ -10,6 +10,10 @@ export function NewsArticlePage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.title = post ? `${post.title} | Ignium Motorsport` : "News | Ignium Motorsport";
+  }, [post]);
+
+  useEffect(() => {
     let mounted = true;
     getNewsArticle(slug)
       .then((row) => {

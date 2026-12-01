@@ -149,6 +149,7 @@ export function HomePage() {
                 <div className="news-meta">Ignium Update</div>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
+                <Link to={`/news/${post.slug}`}>Read article</Link>
               </article>
             ))}
           </div>
