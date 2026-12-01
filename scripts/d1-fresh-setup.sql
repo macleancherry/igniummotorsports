@@ -1,6 +1,6 @@
 -- One-shot setup for a brand-new, empty D1 database.
 -- Equivalent to running migrations/0001..0014 in order.
--- Paste into Cloudflare dashboard > D1 > ignium_motorsport > Console, then Execute.
+-- Paste into Cloudflare dashboard > D1 > igniummotorsports > Console, then Execute.
 
 CREATE TABLE instagram_posts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

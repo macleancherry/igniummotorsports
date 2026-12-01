@@ -4,7 +4,7 @@ pages_build_output_dir = "./dist"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "ignium_motorsport"
+database_name = "igniummotorsports"
 database_id = "641e5b12-2ca0-4bfc-ab0b-913a8b3609f8"
 
 [vars]
