@@ -2,8 +2,12 @@
  * Championships Ignium Motorsport drivers compete in, with each team
  * driver's championship finish.
  *
- * Plain hand-edited list — no database, no build step. Add a new block at
- * the top each season; the first entry is shown on the homepage.
+ * Plain hand-edited list — no database, no build step. Entries are ordered
+ * by the team's best finish; the first entry is the site-wide headline
+ * (the blue strip under the header).
+ *
+ * Source: Gridrep. Where GSRC publishes official standings (SeriesChief),
+ * those are used — best-N-rounds drop rule and stewards' penalties applied.
  *
  * Shape:
  *   {
@@ -35,27 +39,9 @@ export type Championship = {
 };
 
 const GSRC_SEASON_4 = "2026 Season 4";
+const OFFICIAL = "Official GSRC standings: best 8 of 10 rounds, stewards' penalties applied.";
 
 export const championships: Championship[] = [
-  {
-    name: "GSRC GT3 Gold Series",
-    season: GSRC_SEASON_4,
-    description: "The Gentlemen's Sim Racing Club's headline GT3 championship — 10 rounds from Road Atlanta to Sebring.",
-    finishes: [
-      { driver: "Joel Farley", position: 3, of: 88, points: 958 },
-      { driver: "Mac Cherry", position: 11, of: 88, points: 718 },
-      { driver: "Mic Smith", position: 14, of: 88, points: 703 },
-    ],
-  },
-  {
-    name: "GSRC GT4 Challenge",
-    season: GSRC_SEASON_4,
-    description: "GSRC's GT4 championship, run on the same 10-round calendar as GT3 Gold.",
-    finishes: [
-      { driver: "Joel Farley", position: 6, of: 71, points: 925 },
-      { driver: "Eli Donaldson", position: 56, of: 71, points: 89 },
-    ],
-  },
   {
     name: "GSRC Super Formula SF23",
     season: GSRC_SEASON_4,
@@ -63,6 +49,40 @@ export const championships: Championship[] = [
     finishes: [
       { driver: "Mic Smith", position: 5, of: 53, points: 750 },
       { driver: "Joel Farley", position: 14, of: 53, points: 428 },
+    ],
+  },
+  {
+    name: "GSRC GT3 Platinum Series",
+    season: GSRC_SEASON_4,
+    description: `GSRC's top GT3 split, 10 rounds from Road Atlanta to Sebring. ${OFFICIAL}`,
+    finishes: [
+      { driver: "BF Young", position: 6, of: 58, points: 647 },
+      { driver: "Eli Donaldson", position: 13, of: 58, points: 426 },
+    ],
+  },
+  {
+    name: "GSRC NASCAR Cup Series",
+    season: GSRC_SEASON_4,
+    description: "GSRC's NASCAR Cup championship. Official GSRC standings: best 7 of 9 rounds, stewards' penalties applied.",
+    finishes: [{ driver: "Joel Farley", position: 7, of: 65, points: 551 }],
+  },
+  {
+    name: "GSRC GT3 Gold Series",
+    season: GSRC_SEASON_4,
+    description: `GSRC's GT3 Gold split, 10 rounds from Road Atlanta to Sebring. ${OFFICIAL}`,
+    finishes: [
+      { driver: "Joel Farley", position: 9, of: 47, points: 648 },
+      { driver: "Mic Smith", position: 11, of: 47, points: 611 },
+      { driver: "Mac Cherry", position: 12, of: 47, points: 610 },
+    ],
+  },
+  {
+    name: "GSRC GT4 Challenge",
+    season: GSRC_SEASON_4,
+    description: `GSRC's GT4 championship, run on the same 10-round calendar as GT3. ${OFFICIAL}`,
+    finishes: [
+      { driver: "Joel Farley", position: 10, of: 65, points: 616 },
+      { driver: "Eli Donaldson", position: 38, of: 65, points: 93 },
     ],
   },
   {

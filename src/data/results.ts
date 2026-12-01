@@ -28,12 +28,12 @@ export type ManualResult = {
 
 export const results: ManualResult[] = [
   {
-    id: "2026-s4-gt3-gold-sebring",
+    id: "2026-s4-gt3-platinum-sebring",
     date: "2026-11-30",
-    series: "GSRC GT3 Gold Series",
+    series: "GSRC GT3 Platinum Series",
     track: "Sebring International Raceway",
-    finish: "Championship P3 · Joel Farley",
-    note: "Mac Cherry set the 5th-best average race pace of the field. Joel Farley sealed 3rd overall out of 88 drivers.",
+    finish: "P5 · Eli Donaldson",
+    note: "Season finale. BF Young finished P8, and Eli set the 5th-best average race pace. BF Young ends the championship 6th of 58, Eli 13th.",
   },
   {
     id: "2026-s4-gt4-sebring",
@@ -41,7 +41,7 @@ export const results: ManualResult[] = [
     series: "GSRC GT4 Challenge",
     track: "Sebring International Raceway",
     finish: "P10 · Joel Farley",
-    note: "Season finale. Joel Farley finishes the championship 6th of 71.",
+    note: "Season finale. Joel Farley finishes the championship 10th of 65.",
   },
   {
     id: "2026-s4-sf23-phillip-island",
