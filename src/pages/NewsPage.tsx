@@ -61,33 +61,25 @@ export function NewsPage() {
           ) : null}
 
           {!loading && !error && posts.length > 0 ? (
-            <div className="news-grid">
+            <div className="story-grid">
               {posts.map((post) => (
-                <article
-                  key={post.id}
-                  className={`news-card${post.coverImageUrl ? " news-card--photo" : ""}`}
-                  style={
-                    post.coverImageUrl
-                      ? {
-                          backgroundImage: `linear-gradient(180deg, transparent 0%, rgba(7, 17, 29, 0.88) 68%), radial-gradient(circle at 80% 0%, rgba(0, 184, 248, 0.16), transparent 35%), url(${post.coverImageUrl})`,
-                          backgroundSize: "auto, auto, cover",
-                          backgroundPosition: "center, center, center",
-                        }
-                      : undefined
-                  }
-                >
-                  <div className="news-meta">
-                    {post.author ?? "Ignium Motorsport"}
-                    {post.publishedAt ? ` • ${new Date(post.publishedAt).toLocaleDateString()}` : ""}
+                <Link key={post.id} to={`/news/${post.slug}`} className="story-card">
+                  {post.coverImageUrl ? (
+                    <img src={post.coverImageUrl} alt="" loading="lazy" />
+                  ) : (
+                    <div className="story-card-placeholder" aria-hidden="true" />
+                  )}
+                  <div className="story-card-body">
+                    <span className="card-meta">
+                      {post.author ?? "Ignium Motorsport"}
+                      {post.publishedAt
+                        ? ` — ${new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+                        : ""}
+                    </span>
+                    <h3>{post.title}</h3>
+                    <p>{post.excerpt ?? "Read the full update."}</p>
                   </div>
-                  <h3>{post.title}</h3>
-                  <p>{post.excerpt ?? "Read the full update."}</p>
-                  <div className="button-row">
-                    <Link className="button-secondary" to={`/news/${post.slug}`}>
-                      Read Article
-                    </Link>
-                  </div>
-                </article>
+                </Link>
               ))}
             </div>
           ) : null}

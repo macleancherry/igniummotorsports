@@ -1,5 +1,6 @@
 import { championships } from "../data/championships";
 import { results } from "../data/results";
+import { ResultCard } from "../components/ResultCard";
 
 export function ResultsPage() {
   return (
@@ -25,24 +26,7 @@ export function ResultsPage() {
           ) : (
             <div className="news-grid">
               {results.map((result) => (
-                <article key={result.id} className="news-card">
-                  <div className="news-meta">{result.series}</div>
-                  <h3>{result.track}</h3>
-                  <p>
-                    {new Date(result.date).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                    })}
-                    {result.finish ? ` · ${result.finish}` : ""}
-                  </p>
-                  {result.note ? <p>{result.note}</p> : null}
-                  {result.instagramUrl ? (
-                    <a href={result.instagramUrl} target="_blank" rel="noopener noreferrer">
-                      View on Instagram
-                    </a>
-                  ) : null}
-                </article>
+                <ResultCard key={result.id} result={result} showNote />
               ))}
             </div>
           )}

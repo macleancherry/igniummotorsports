@@ -26,7 +26,7 @@ export function SponsorsPage() {
           <div className="news-grid">
             {sponsors.map((sponsor) => (
               <article key={sponsor.name} className="news-card">
-                {sponsor.logoUrl ? <img src={sponsor.logoUrl} alt={sponsor.name} style={{ maxHeight: 48 }} /> : null}
+                {sponsor.logoUrl ? <span className="partner-logo"><img src={sponsor.logoUrl} alt={sponsor.name} /></span> : null}
                 <div className="news-meta">{sponsor.tier}</div>
                 <h3>{sponsor.name}</h3>
                 {sponsor.url ? (
@@ -66,7 +66,7 @@ export function SponsorsPage() {
             src="/assets/sponsor-car.webp"
             alt="Ignium Motorsport car in partner livery"
             loading="lazy"
-            style={{ width: "100%", height: "auto", display: "block" }}
+            style={{ width: "100%", height: "auto", display: "block", borderRadius: 28 }}
           />
           <div className="panel subpage-copy" style={{ marginTop: 24 }}>
             <h2>Let's Talk</h2>
