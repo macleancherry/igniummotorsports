@@ -1,17 +1,35 @@
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getNews, getSocialPosts } from "../lib/api";
 import { championships } from "../data/championships";
 import { results } from "../data/results";
+import { ResultsTable } from "../components/ResultsTable";
+import { formatResultDate, sortResultsByDateDesc } from "../lib/results";
+import { useInView } from "../hooks/useInView";
+import { usePageMeta } from "../hooks/usePageMeta";
 import type { NewsPost, SocialPost } from "../lib/types";
 
+const HERO_WORDS = ["Ignite", "Your", "Passion"];
+
 export function HomePage() {
+  usePageMeta(
+    "Ignium Motorsport | Ignite Your Passion",
+    "Ignium Motorsport competes on three core values: Hard Work, Dedication, and Positivity. We race with discipline, integrity, and the drive to excel."
+  );
+
   const [news, setNews] = useState<NewsPost[]>([]);
   const [socialPosts, setSocialPosts] = useState<SocialPost[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isRevealed, setIsRevealed] = useState(false);
+
+  const [resultsRef, resultsInView] = useInView<HTMLDivElement>();
+  const [newsRef, newsInView] = useInView<HTMLDivElement>();
+  const [socialRef, socialInView] = useInView<HTMLDivElement>();
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setIsRevealed(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -47,73 +65,62 @@ export function HomePage() {
     };
   }, []);
 
-  const recentResults = results.slice(0, 3);
+  const recentResults = sortResultsByDateDesc(results).slice(0, 3);
   const headline = championships[0];
   const topFinish = headline?.finishes?.[0];
-
-  const toggleHeroVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
 
   return (
     <>
       <section className="hero">
         <div className="hero-media">
-          <video
-            ref={videoRef}
-            className="hero-video"
-            poster="/assets/ignium-hero-car.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-          >
-            <source src="/assets/ignium-hero.mp4" type="video/mp4" />
-          </video>
-          <button
-            type="button"
-            className="hero-media-control"
-            onClick={toggleHeroVideo}
-            aria-label={isPlaying ? "Pause background video" : "Play background video"}
-          >
-            {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-          </button>
+          <img
+            className="hero-image"
+            src="/assets/ignium-hero-car.png"
+            alt="Ignium Motorsport GT3 car on track"
+            fetchPriority="high"
+          />
+          <div className="hero-scrim" aria-hidden="true" />
         </div>
 
         <div className="hero-inner">
-          <div className="hero-copy">
-            <div className="eyebrow">iRacing Endurance Team</div>
+          <div>
+            <span className="eyebrow">— iRacing Endurance Team</span>
             <h1 className="hero-title">
-              <span className="blue">Ignite</span>
-              <span>Your</span>
-              <span>Passion</span>
+              {HERO_WORDS.map((word, index) => (
+                <span
+                  key={word}
+                  className={`hero-line${isRevealed ? " is-revealed" : ""}`}
+                  style={{ transitionDelay: `${index * 120}ms` }}
+                >
+                  {word}
+                </span>
+              ))}
             </h1>
-            <p className="hero-subtitle">Ignium Motorsport competes on three core values: Hard Work, Dedication, and Positivity. We race with discipline, integrity, and the drive to excel.</p>
+            <p className="hero-subtitle">
+              Ignium Motorsport competes on three core values: Hard Work, Dedication, and Positivity. We race with
+              discipline, integrity, and the drive to excel.
+            </p>
             <div className="button-row">
-              <Link className="button-primary" to="/results">View Results</Link>
-              <Link className="button-secondary" to="/about">Meet the Team</Link>
+              <Link className="button-primary" to="/results">
+                View Results
+              </Link>
+              <Link className="button-secondary" to="/about">
+                Meet the Team
+              </Link>
             </div>
           </div>
 
-          <aside className="next-race-card">
-            <div className="eyebrow">{headline?.season ?? "Currently Racing In"}</div>
+          <aside className="stint-panel">
+            <span className="mono text-accent">{headline?.season ?? "Currently Racing In"}</span>
             <h3>{headline?.name ?? "See our results"}</h3>
             {topFinish ? (
-              <p>
-                <strong>P{topFinish.position}</strong> {topFinish.driver}
-                {topFinish.of ? ` of ${topFinish.of}` : ""}
+              <p className="stint-panel-result">
+                <span className="mono-num">P{topFinish.position}</span> {topFinish.driver}
+                {topFinish.of ? ` · of ${topFinish.of}` : ""}
               </p>
             ) : null}
             <p>
-              <Link to="/results">View all championship standings</Link>
+              <Link to="/results">View all championship standings →</Link>
             </p>
           </aside>
         </div>
@@ -121,58 +128,74 @@ export function HomePage() {
 
       <section className="section compact">
         <div className="page-shell">
-          <div className="section-header">
-            <h3>Recent Results</h3>
-            <Link className="button-ghost" to="/results">All Results</Link>
-          </div>
-          <div className="news-grid">
-            {recentResults.map((result) => (
-              <article key={result.id} className="news-card">
-                <div className="news-meta">{result.series}</div>
-                <h3>{result.track}</h3>
-                <p>{result.finish ?? result.note}</p>
-              </article>
-            ))}
+          <div ref={resultsRef} className={`fade-up${resultsInView ? " is-in" : ""}`}>
+            <div className="section-header">
+              <h2>Recent Results</h2>
+              <Link className="button-ghost" to="/results">
+                All Results
+              </Link>
+            </div>
+            <ResultsTable results={recentResults} caption="Ignium Motorsport's most recent race results" />
           </div>
         </div>
       </section>
 
       <section className="section compact">
         <div className="page-shell">
-          <div className="section-header">
-            <h3>Latest News</h3>
-            <Link className="button-ghost" to="/news">All News</Link>
-          </div>
-          <div className="news-grid">
-            {news.map((post) => (
-              <article key={post.id} className="news-card">
-                <div className="news-meta">Ignium Update</div>
-                <h3>{post.title}</h3>
-                <p>{post.excerpt}</p>
-                <Link to={`/news/${post.slug}`}>Read article</Link>
-              </article>
-            ))}
+          <div ref={newsRef} className={`fade-up${newsInView ? " is-in" : ""}`}>
+            <div className="section-header">
+              <h2>Latest News</h2>
+              <Link className="button-ghost" to="/news">
+                All News
+              </Link>
+            </div>
+            {news.length > 0 ? (
+              <div className="news-teaser-grid">
+                {news.map((post, index) => (
+                  <Link
+                    key={post.id}
+                    to={`/news/${post.slug}`}
+                    className={`article-card${index === 0 ? " article-card--feature" : ""}${
+                      post.coverImageUrl ? "" : " no-image-card"
+                    }`}
+                  >
+                    {post.coverImageUrl && <img src={post.coverImageUrl} alt="" loading="lazy" />}
+                    {index === 0 && <span className="article-tag-latest">Latest</span>}
+                    {post.publishedAt && (
+                      <span className="split-date">{formatResultDate(post.publishedAt.slice(0, 10))}</span>
+                    )}
+                    <h3>{post.title}</h3>
+                    <p>{post.excerpt}</p>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              !error && <p>No news posted yet — check back soon.</p>
+            )}
           </div>
         </div>
       </section>
 
       <section className="section compact">
         <div className="page-shell">
-          <div className="social-grid-heading">
-            <h2>Follow The Team</h2>
-          </div>
-          <div className="social-grid">
-            {socialPosts.map((post) => (
-              <a
-                key={post.id}
-                className="social-grid-item"
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={post.imageUrl} alt={post.caption ?? "Ignium Motorsport on Instagram"} loading="lazy" />
-              </a>
-            ))}
+          <div ref={socialRef} className={`fade-up${socialInView ? " is-in" : ""}`}>
+            <div className="section-header">
+              <h2>Follow The Team</h2>
+            </div>
+            <div className="social-grid">
+              {socialPosts.map((post) => (
+                <a
+                  key={post.id}
+                  className="social-grid-item"
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src={post.imageUrl} alt={post.caption ?? "Ignium Motorsport on Instagram"} loading="lazy" />
+                  {post.caption && <span className="social-caption">{post.caption} ↗</span>}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
